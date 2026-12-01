@@ -1,0 +1,58 @@
+# Local / demo stack: PostgreSQL + API + web console.
+#   cp .env.example .env   # then change the tokens
+#   docker compose up --build
+#   docker compose exec api python -m app.cli load-sample --generate
+name: asqa
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: asqa
+      POSTGRES_USER: asqa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-asqa-local-only}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asqa -d asqa"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    # Not published to the host; only the API can reach the database.
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://asqa:${POSTGRES_PASSWORD:-asqa-local-only}@db:5432/asqa
+      ASQA_API_TOKENS: ${ASQA_API_TOKENS:-admin:local-admin-token-change-me,reviewer:local-reviewer-token-change-me,editor:local-editor-token-change-me,viewer:local-viewer-token-change-me}
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      COMPANY_NAME: ${COMPANY_NAME:-Brightpath Cloud (sample)}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:

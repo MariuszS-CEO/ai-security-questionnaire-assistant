@@ -1,0 +1,156 @@
+{
+  "name": "Customer security questionnaire (sample)",
+  "customer": "Example Retail Co. (fictional)",
+  "questions": [
+    {
+      "id": "GOV-1",
+      "section": "Governance",
+      "question": "Do you have a documented information security policy that is approved by management and reviewed at least annually?"
+    },
+    {
+      "id": "GOV-2",
+      "section": "Governance",
+      "question": "Who is accountable for information security in your organization?"
+    },
+    {
+      "id": "GOV-3",
+      "section": "Risk Management",
+      "question": "How often do you perform a formal information security risk assessment?"
+    },
+    {
+      "id": "CMP-1",
+      "section": "Compliance",
+      "question": "Do you have a current SOC 2 Type II report? What period does it cover?"
+    },
+    {
+      "id": "CMP-2",
+      "section": "Compliance",
+      "question": "Is your information security management system certified to ISO 27001? What is the scope?"
+    },
+    {
+      "id": "IAM-1",
+      "section": "Access Control",
+      "question": "Is multi-factor authentication enforced for all workforce access to production systems?"
+    },
+    {
+      "id": "IAM-2",
+      "section": "Access Control",
+      "question": "How often are user access reviews performed for production systems?"
+    },
+    {
+      "id": "IAM-3",
+      "section": "Access Control",
+      "question": "How quickly is access revoked when an employee leaves the company?"
+    },
+    {
+      "id": "CRY-1",
+      "section": "Encryption",
+      "question": "Is customer data encrypted at rest? Which algorithm is used?"
+    },
+    {
+      "id": "CRY-2",
+      "section": "Encryption",
+      "question": "Is customer data encrypted in transit over public networks? Which TLS versions are supported?"
+    },
+    {
+      "id": "CRY-3",
+      "section": "Encryption",
+      "question": "How are encryption keys managed and rotated?"
+    },
+    {
+      "id": "LOG-1",
+      "section": "Logging and Monitoring",
+      "question": "Do you centrally collect and monitor security logs? How long are logs retained?"
+    },
+    {
+      "id": "IR-1",
+      "section": "Incident Response",
+      "question": "Do you have a documented incident response plan? How quickly will you notify customers of a security breach affecting their data?"
+    },
+    {
+      "id": "IR-2",
+      "section": "Incident Response",
+      "question": "How often is the incident response plan tested?"
+    },
+    {
+      "id": "BCP-1",
+      "section": "Business Continuity",
+      "question": "What are your recovery time objective (RTO) and recovery point objective (RPO) for the production service?"
+    },
+    {
+      "id": "BCP-2",
+      "section": "Business Continuity",
+      "question": "How frequently are backups taken and are restores tested?"
+    },
+    {
+      "id": "VUL-1",
+      "section": "Vulnerability Management",
+      "question": "How do you identify vulnerabilities and what are your patching timelines for critical vulnerabilities?"
+    },
+    {
+      "id": "VUL-2",
+      "section": "Vulnerability Management",
+      "question": "Do you engage an independent third party to perform penetration testing? How often?"
+    },
+    {
+      "id": "SDLC-1",
+      "section": "Secure Development",
+      "question": "Describe your secure software development lifecycle including code review and security testing."
+    },
+    {
+      "id": "CHG-1",
+      "section": "Change Management",
+      "question": "How are changes to production approved and deployed?"
+    },
+    {
+      "id": "VEN-1",
+      "section": "Third Parties",
+      "question": "How do you assess the security of vendors and subprocessors that process customer data?"
+    },
+    {
+      "id": "HR-1",
+      "section": "Human Resources",
+      "question": "Do employees and contractors undergo background checks before being granted access?"
+    },
+    {
+      "id": "HR-2",
+      "section": "Human Resources",
+      "question": "Do all employees complete security awareness training? How often?"
+    },
+    {
+      "id": "DATA-1",
+      "section": "Data Protection",
+      "question": "How is customer data returned and deleted when a contract is terminated?"
+    },
+    {
+      "id": "DATA-2",
+      "section": "Data Protection",
+      "question": "In which geographic regions is customer data stored? Can customers choose data residency?"
+    },
+    {
+      "id": "END-1",
+      "section": "Endpoint Security",
+      "question": "Are company laptops protected with full disk encryption and endpoint detection and response (EDR)?"
+    },
+    {
+      "id": "PHY-1",
+      "section": "Physical Security",
+      "question": "How are the data centers that host customer data physically secured?"
+    },
+    {
+      "id": "GAP-1",
+      "section": "Compliance",
+      "question": "Do you hold a FedRAMP authorization?"
+    },
+    {
+      "id": "GAP-2",
+      "section": "Encryption",
+      "question": "Do you support customer-managed encryption keys (bring your own key)?"
+    },
+    {
+      "id": "GAP-3",
+      "section": "Vulnerability Management",
+      "question": "Do you operate a public bug bounty program?"
+    }
+  ]
+}
