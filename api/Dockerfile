@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Build context: repository root (so the sample dataset can be bundled for demos).
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 LABEL org.opencontainers.image.title="asqa-api" \
       org.opencontainers.image.description="AI Security Questionnaire Assistant API" \
