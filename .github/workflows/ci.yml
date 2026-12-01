@@ -39,7 +39,7 @@ jobs:
         run: |
           alembic upgrade head
           python -m app.cli demo --out sample_questionnaire_draft.xlsx
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sample-questionnaire-draft
           path: api/sample_questionnaire_draft.xlsx
